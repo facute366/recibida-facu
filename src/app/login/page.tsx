@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { eventTitle } from "@/lib/event-identity";
 import { LoginForm } from "./login-form";
 
-export const metadata = { title: "Acceso privado · Recibida", robots: { index: false, follow: false } };
+export const metadata = { title: `Acceso privado · ${eventTitle}`, robots: { index: false, follow: false } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const [{ error }, client] = await Promise.all([searchParams, createSupabaseServerClient()]);

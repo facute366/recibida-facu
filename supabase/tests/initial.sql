@@ -4,7 +4,7 @@ begin;
 do $$
 begin
   if not exists (
-    select 1 from public.event_settings where name = 'Recibida Facu 2026'
+    select 1 from public.event_settings where name = 'Recibida Teja 2026'
       and event_date = '2026-12-17' and thesis_time = '16:00' and party_time = '19:00'
       and transfer_alias = 'facu.teggi.as' and contribution = 25000
       and venue = 'A confirmar' and account_holder = 'Pendiente de configuración'

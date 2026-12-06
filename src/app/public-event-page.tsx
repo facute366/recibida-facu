@@ -2,9 +2,12 @@
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { eventTitle, eventWordmark } from "@/lib/event-identity";
 import { isValidGuestName, normalizeGuestName } from "@/lib/guest-name";
 import { configuredText, formatPercentage, formatPesos, isPending, paymentLabels, searchName, type Guest, type PublicEvent } from "@/lib/public-event";
 import { usePublicEvent } from "./use-public-event";
+import { InvitationCollage, InvitationFilm, InvitationSectionHeader } from "./invitation-photos";
+import styles from "./invitation.module.css";
 
 const icons = {
   arrow: "M7 17 17 7M7 7h10v10",
@@ -35,24 +38,24 @@ function EventHeader({ settings }: { settings?: PublicEvent["settings"] }) {
   const eventName = title ? `${title[1]} · RECIBIDA ${title[2]}` : settings?.name;
   return (
     <>
-      <header className="site-header">
-        <a className="wordmark" href="#inicio"><span className="brand-mark" aria-hidden="true"><Icon name="arrow" /></span>{eventName || "RECIBIDA"}</a>
+      <header className={`site-header ${styles.header}`}>
+        <a className="wordmark" href="#inicio"><span className="brand-mark" aria-hidden="true"><Icon name="arrow" /></span>{eventName || eventWordmark}</a>
         <nav className="main-nav" aria-label="Navegación principal">
           <a href="#confirmar">Confirmar</a><a href="#escabio">Escabio</a><a href="#invitados">Invitados</a>
         </nav>
       </header>
-      <section className="hero" id="inicio" aria-labelledby="main-title">
-        <div className="hero-copy">
-          <h1 id="main-title">SE TERMINÓ <span>LA FACULTAD.</span></h1>
-          <p>Ahora toca festejar.</p>
-          <a href="#confirmar" className="hero-link">Confirmá tu asistencia <Icon name="arrow" /></a>
+      <section className={styles.hero} id="inicio" aria-labelledby="main-title">
+        <div className={styles.heroCopy}>
+          <h1 id="main-title">ME RECIBO <span>CULIAU.</span></h1>
+          <p>NO ME VOY A PELAR. asi que no rompan los huevos.</p>
+          <a href="#confirmar" className={styles.inviteButton}>Confirmá tu asistencia <Icon name="arrow" /></a>
         </div>
-        <aside className="event-ticket" aria-label="Datos del evento">
-          <div className="ticket-date">
+        <InvitationCollage />
+        <aside className={`event-ticket ${styles.ticket}`} aria-label="Datos del evento">
+          <div className={`ticket-date ${styles.ticketDate}`}>
             {date ? <><span className="date-number">{date.getUTCDate()}</span><span className="date-month">de {monthFormat.format(date)}</span></> : <span className="date-month">Fecha del evento</span>}
-            <Icon name="arrow" />
           </div>
-          <div className="ticket-details">
+          <div className={`ticket-details ${styles.ticketDetails}`}>
             <dl><div><dt>Tesis</dt><dd>{time(settings?.thesis_time)}</dd></div><div><dt>Festejo</dt><dd>{time(settings?.party_time)}</dd></div></dl>
             <p><Icon name="pin" />{settings ? configuredText(settings.venue) ?? "Ubicación a confirmar" : "—"}</p>
           </div>
@@ -112,8 +115,10 @@ function AttendanceForm({ onConfirmed }: { onConfirmed: () => void }) {
   }
 
   return (
-    <section className="panel attendance" id="confirmar" aria-labelledby="attendance-title">
-      <PanelTitle id="attendance-title" icon="check">Confirmá asistencia</PanelTitle>
+    <section className={`panel attendance ${styles.panel} ${styles.reveal}`} id="confirmar" aria-labelledby="attendance-title">
+      <InvitationSectionHeader section="attendance">
+        <PanelTitle id="attendance-title" icon="check">Confirmá asistencia</PanelTitle>
+      </InvitationSectionHeader>
       <form onSubmit={submit} noValidate aria-busy={state === "sending"}>
         <label className="field-label" htmlFor="full-name">Nombre y apellido</label>
         <input ref={nameInput} id="full-name" autoComplete="name" maxLength={200} value={name} onChange={(event) => setName(event.target.value)} placeholder="Ej. Juan Pérez" required disabled={state === "sending"} />
@@ -131,8 +136,7 @@ function AttendanceForm({ onConfirmed }: { onConfirmed: () => void }) {
         <button className="primary-button" type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Confirmando…" : "Confirmar asistencia"} <Icon name="arrow" />
         </button>
-        {message && <p className={`form-message ${state}`} role={state === "error" ? "alert" : "status"}>{message}</p>}
-        <p className="note">Tu nombre, participación y estado de pago serán visibles para quienes tengan el link.</p>
+        {message && <p className={`form-message ${state} ${state === "success" ? styles.celebrate : ""}`} role={state === "error" ? "alert" : "status"}>{message}</p>}
       </form>
     </section>
   );
@@ -157,8 +161,10 @@ function FundraisingPanel({ event, paid, participants }: { event?: PublicEvent; 
   }
 
   return (
-    <section className="panel fundraising" id="escabio" aria-labelledby="fundraising-title">
-      <PanelTitle id="fundraising-title" icon="drink">La plata para el escabio culiau</PanelTitle>
+    <section className={`panel fundraising ${styles.panel} ${styles.reveal}`} id="escabio" aria-labelledby="fundraising-title">
+      <InvitationSectionHeader section="fundraising">
+        <PanelTitle id="fundraising-title" icon="drink">La plata para el escabio culiau</PanelTitle>
+      </InvitationSectionHeader>
       <p className="intro">Entre todos juntamos la plata y yo me encargo de comprar unos vodkas y unos jager.</p>
       <div className="contribution"><span>Aporte por persona</span><strong>{event && event.settings.contribution === null ? "A confirmar" : formatPesos(event?.settings.contribution)}</strong></div>
       <dl className="fundraising-totals">
@@ -173,7 +179,6 @@ function FundraisingPanel({ event, paid, participants }: { event?: PublicEvent; 
         {alias && <button type="button" className="copy-button" onClick={copyAlias} aria-label="Copiar alias"><Icon name={copyStatus === alias ? "check" : "copy"} /> {copyStatus === alias ? "Copiado" : "Copiar"}</button>}
       </div>
       {(copyStatus === alias || copyStatus === "error") && <p className="note" role="status">{copyStatus === "error" ? "No se pudo copiar. Podés seleccionar el alias y copiarlo." : "Alias copiado."}</p>}
-      <p className="note">El administrador confirma los pagos cuando recibe las transferencias.</p>
     </section>
   );
 }
@@ -194,7 +199,7 @@ function Guests({ guests, error }: { guests?: Guest[]; error: boolean }) {
   }).sort((left, right) => left.full_name.localeCompare(right.full_name, "es-AR"));
 
   return (
-    <section className="panel guests" id="invitados" aria-labelledby="guests-title">
+    <section className={`panel guests ${styles.panel} ${styles.reveal}`} id="invitados" aria-labelledby="guests-title">
       <PanelTitle id="guests-title" icon="users">¿Quiénes van?</PanelTitle>
       <div className="guest-tools">
         <label className="search"><Icon name="search" /><span className="sr-only">Buscar por nombre</span><input type="search" placeholder="Buscar por nombre" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
@@ -229,21 +234,22 @@ export function PublicEventPage() {
     { label: "Pendientes de pago", value: pending, icon: "clock" },
   ] as const;
   return (
-    <div className="site-wrap">
+    <div className={`site-wrap ${styles.invitation}`}>
       <EventHeader settings={event?.settings} />
       <main>
         {error && <div className="load-error" role="alert"><span>{event ? "No pudimos actualizar los datos. Estás viendo la última información disponible." : "No pudimos cargar los datos del evento."}</span><button type="button" onClick={refresh}>Reintentar</button></div>}
-        <dl className="stats" aria-label="Estadísticas de asistencia" aria-busy={!event && !error}>
+        <dl className={`stats ${styles.stats}`} aria-label="Estadísticas de asistencia" aria-busy={!event && !error}>
           {stats.map(({ label, value, icon }) => <div key={label}><Icon name={icon} /><div><dt>{label}</dt><dd>{event ? value : "—"}</dd></div></div>)}
         </dl>
         <div className="main-grid">
           <AttendanceForm onConfirmed={refresh} />
           <FundraisingPanel event={event} paid={paid} participants={participants} />
         </div>
+        <InvitationFilm />
         <Guests guests={event?.guests} error={error} />
       </main>
       <footer className="site-footer">
-        <span>{event?.settings.name ?? "Recibida"}</span>
+        <span>{event?.settings.name ?? eventTitle}</span>
         <Link href="/login"><Icon name="lock" /> Administración</Link>
       </footer>
     </div>

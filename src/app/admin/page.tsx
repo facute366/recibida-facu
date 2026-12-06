@@ -2,10 +2,11 @@ import Link from "next/link";
 import { requireEventAdmin } from "@/lib/admin-auth";
 import type { AdminGuest, AdminSettings } from "@/lib/admin-event";
 import type { Fundraising } from "@/lib/public-event";
+import { eventTitle } from "@/lib/event-identity";
 import { AdminDashboard } from "./dashboard";
 import { signOut } from "./actions";
 
-export const metadata = { title: "Administración · Recibida", robots: { index: false, follow: false } };
+export const metadata = { title: `Administración · ${eventTitle}`, robots: { index: false, follow: false } };
 
 export default async function AdminPage() {
   const client = await requireEventAdmin();

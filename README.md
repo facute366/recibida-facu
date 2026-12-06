@@ -1,4 +1,4 @@
-# Recibida Facu 2026
+# Recibida Teja 2026
 
 La aplicación usa Next.js App Router, TypeScript, Tailwind CSS y Supabase.
 
@@ -25,7 +25,7 @@ values ('REEMPLAZAR_POR_EL_UUID_DEL_ADMIN'::uuid);
 
 ## Panel administrativo
 
-Aplicá también la [migración administrativa](supabase/migrations/202612060002_admin.sql) en el mismo proyecto. Abrí `http://localhost:3000/login`, pedí un enlace con el correo autorizado y abrilo en el mismo navegador. Supabase Auth debe permitir el destino `http://localhost:3000/auth/callback` o tener `http://localhost:3000` como Site URL. [Configuración de destinos en Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls).
+Aplicá también la [migración administrativa](supabase/migrations/202612060002_admin.sql) y la [actualización del nombre visible](supabase/migrations/202612060003_event_display_name.sql) en el mismo proyecto. Abrí `http://localhost:3000/login`, pedí un enlace con el correo autorizado y abrilo en el mismo navegador. Supabase Auth debe permitir el destino `http://localhost:3000/auth/callback` o tener `http://localhost:3000` como Site URL. [Configuración de destinos en Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls).
 
 ## Producción
 
