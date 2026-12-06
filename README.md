@@ -27,6 +27,12 @@ values ('REEMPLAZAR_POR_EL_UUID_DEL_ADMIN'::uuid);
 
 Aplicá también la [migración administrativa](supabase/migrations/202612060002_admin.sql) y la [actualización del nombre visible](supabase/migrations/202612060003_event_display_name.sql) en el mismo proyecto. Abrí `http://localhost:3000/login`, pedí un enlace con el correo autorizado y abrilo en el mismo navegador. Supabase Auth debe permitir el destino `http://localhost:3000/auth/callback` o tener `http://localhost:3000` como Site URL. [Configuración de destinos en Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls).
 
+## Álbum colaborativo
+
+Aplicá las migraciones [del álbum](supabase/migrations/202612060004_album.sql) y [del cierre inicial de las cargas](supabase/migrations/202612060005_album_closed.sql). Las fotos viven en el bucket privado `recibida-album`. La galería muestra únicamente fotos validadas y conserva el acceso cuando el administrador deshabilita las cargas. El contador usa el horario de Córdoba del 17 de diciembre de 2026 a las 16:00. Su finalización no habilita el álbum.
+
+El álbum usa un tope conservador de 800 MB contando los archivos del proyecto y las reservas temporales. Se admiten hasta 10 fotos por carga. Se comprimen y reencuadran en el navegador hasta un máximo de 1920 px conservando su proporción. El servidor valida y vuelve a codificar el archivo en WebP sin metadatos y genera la miniatura. HEIC funciona si el navegador puede decodificarlo. En los demás casos, exportá la imagen como JPEG. El panel elimina archivos de Storage y prepara ZIP de hasta 10 fotos en el navegador. Las cargas abandonadas se limpian al preparar nuevas subidas o consultar el espacio desde el panel.
+
 ## Producción
 
 Vinculá el repositorio privado con Vercel Hobby y usá `main` como rama de producción. Configurá en Vercel las cuatro variables de [.env.example](.env.example). Las dos variables `NEXT_PUBLIC_` se usan en el navegador. `SUPABASE_SECRET_KEY` y `RSVP_RATE_LIMIT_SECRET` son exclusivas del servidor. La aplicación no requiere URLs de conexión a PostgreSQL en Vercel.

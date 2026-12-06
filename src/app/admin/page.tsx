@@ -4,6 +4,7 @@ import type { AdminGuest, AdminSettings } from "@/lib/admin-event";
 import type { Fundraising } from "@/lib/public-event";
 import { eventTitle } from "@/lib/event-identity";
 import { AdminDashboard } from "./dashboard";
+import { AlbumAdmin } from "./album-admin";
 import { signOut } from "./actions";
 
 export const metadata = { title: `Administración · ${eventTitle}`, robots: { index: false, follow: false } };
@@ -39,6 +40,7 @@ export default async function AdminPage() {
         {settings.error || fundraising.error || !guests ? (
           <p role="alert" className="form-message error">No se pudo cargar el panel. <Link href="/admin">Reintentar</Link></p>
         ) : <AdminDashboard event={{ settings: settings.data, fundraising: fundraising.data, guests }} />}
+        <AlbumAdmin />
       </main>
     </div>
   );

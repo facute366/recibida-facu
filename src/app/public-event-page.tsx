@@ -7,6 +7,8 @@ import { isValidGuestName, normalizeGuestName } from "@/lib/guest-name";
 import { configuredText, formatPercentage, formatPesos, isPending, paymentLabels, searchName, type Guest, type PublicEvent } from "@/lib/public-event";
 import { usePublicEvent } from "./use-public-event";
 import { InvitationCollage, InvitationFilm, InvitationSectionHeader } from "./invitation-photos";
+import { PublicAlbum } from "./public-album";
+import { EventCountdown } from "./event-countdown";
 import styles from "./invitation.module.css";
 
 const icons = {
@@ -60,6 +62,7 @@ function EventHeader({ settings }: { settings?: PublicEvent["settings"] }) {
             <p><Icon name="pin" />{settings ? configuredText(settings.venue) ?? "Ubicación a confirmar" : "—"}</p>
           </div>
         </aside>
+        <EventCountdown />
       </section>
     </>
   );
@@ -124,6 +127,7 @@ function AttendanceForm({ onConfirmed }: { onConfirmed: () => void }) {
         <input ref={nameInput} id="full-name" autoComplete="name" maxLength={200} value={name} onChange={(event) => setName(event.target.value)} placeholder="Ej. Juan Pérez" required disabled={state === "sending"} />
         <fieldset disabled={state === "sending"}>
           <legend>¿Te sumás a la compra de alcohol?</legend>
+          <p className="intro">Entre todos juntamos la plata y yo me encargo de comprar unos vodkas y unos jager.</p>
           <label className="choice">
             <input ref={choiceInput} type="radio" name="alcohol" checked={alcohol === true} onChange={() => setAlcohol(true)} required />
             Sí, me sumo
@@ -165,7 +169,6 @@ function FundraisingPanel({ event, paid, participants }: { event?: PublicEvent; 
       <InvitationSectionHeader section="fundraising">
         <PanelTitle id="fundraising-title" icon="drink">La plata para el escabio culiau</PanelTitle>
       </InvitationSectionHeader>
-      <p className="intro">Entre todos juntamos la plata y yo me encargo de comprar unos vodkas y unos jager.</p>
       <div className="contribution"><span>Aporte por persona</span><strong>{event && event.settings.contribution === null ? "A confirmar" : formatPesos(event?.settings.contribution)}</strong></div>
       <dl className="fundraising-totals">
         <div><dt>Recaudado</dt><dd>{formatPesos(fundraising?.collected)}</dd></div>
@@ -247,6 +250,7 @@ export function PublicEventPage() {
         </div>
         <InvitationFilm />
         <Guests guests={event?.guests} error={error} />
+        <PublicAlbum />
       </main>
       <footer className="site-footer">
         <span>{event?.settings.name ?? eventTitle}</span>

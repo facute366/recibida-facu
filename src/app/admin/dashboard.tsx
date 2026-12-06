@@ -203,7 +203,7 @@ export function AdminDashboard({ event }: { event: AdminEvent }) {
 
   return (
     <>
-      <nav className="admin-nav" aria-label="Secciones del panel"><a href="#gestion">Invitados y pagos</a><a href="#configuracion">Configuración</a></nav>
+      <nav className="admin-nav" aria-label="Secciones del panel"><a href="#gestion">Invitados y pagos</a><a href="#configuracion">Configuración</a><a href="#album-admin">Álbum de fotos</a></nav>
       <dl className="stats admin-stats" aria-label="Resumen administrativo">
         {stats.map(([label, value]) => <div key={label}><div><dt>{label}</dt><dd>{value}</dd></div></div>)}
       </dl>
