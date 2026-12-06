@@ -158,8 +158,8 @@ function FundraisingPanel({ event, paid, participants }: { event?: PublicEvent; 
 
   return (
     <section className="panel fundraising" id="escabio" aria-labelledby="fundraising-title">
-      <PanelTitle id="fundraising-title" icon="drink">Operativo escabio</PanelTitle>
-      <p className="intro">Entre todos juntamos la plata y yo me encargo de comprar el escabio.</p>
+      <PanelTitle id="fundraising-title" icon="drink">La plata para el escabio culiau</PanelTitle>
+      <p className="intro">Entre todos juntamos la plata y yo me encargo de comprar unos vodkas y unos jager.</p>
       <div className="contribution"><span>Aporte por persona</span><strong>{event && event.settings.contribution === null ? "A confirmar" : formatPesos(event?.settings.contribution)}</strong></div>
       <dl className="fundraising-totals">
         <div><dt>Recaudado</dt><dd>{formatPesos(fundraising?.collected)}</dd></div>
