@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Recibida Facu 2026",
+  title: "Recibida Teja 2026",
   description: "Confirmá tu asistencia a la recibida de Facu y enterate de los detalles del festejo.",
 };
 
