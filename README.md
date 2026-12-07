@@ -25,7 +25,7 @@ values ('REEMPLAZAR_POR_EL_UUID_DEL_ADMIN'::uuid);
 
 ## Panel administrativo
 
-Aplicá también la [migración administrativa](supabase/migrations/202612060002_admin.sql) y la [actualización del nombre visible](supabase/migrations/202612060003_event_display_name.sql) en el mismo proyecto. Abrí `http://localhost:3000/login`, pedí un enlace con el correo autorizado y abrilo en el mismo navegador. Supabase Auth debe permitir el destino `http://localhost:3000/auth/callback` o tener `http://localhost:3000` como Site URL. [Configuración de destinos en Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls).
+Aplicá también la [migración administrativa](supabase/migrations/202612060002_admin.sql) y la [actualización del nombre visible](supabase/migrations/202612060003_event_display_name.sql) en el mismo proyecto. Si la cuenta administradora existente todavía no tiene contraseña, ejecutá `npm run admin:password` desde una terminal interactiva con `.env.local` configurado. Escribí y repetí tu contraseña cuando se solicite. La entrada es oculta. Después, abrí `http://localhost:3000/login` e ingresá con el correo autorizado y tu contraseña.
 
 ## Álbum colaborativo
 
@@ -37,7 +37,7 @@ El álbum usa un tope conservador de 800 MB contando los archivos del proyecto y
 
 Vinculá el repositorio privado con Vercel Hobby y usá `main` como rama de producción. Configurá en Vercel las cuatro variables de [.env.example](.env.example). Las dos variables `NEXT_PUBLIC_` se usan en el navegador. `SUPABASE_SECRET_KEY` y `RSVP_RATE_LIMIT_SECRET` son exclusivas del servidor. La aplicación no requiere URLs de conexión a PostgreSQL en Vercel.
 
-En Supabase Auth → URL Configuration, configurá **Site URL** en `https://recibida-teja.vercel.app` y agregá `https://recibida-teja.vercel.app/auth/callback` y `http://localhost:3000/auth/callback` a **Redirect URLs**. Si necesitás fijar el origen explícitamente en Vercel, configurá `AUTH_SITE_URL=https://recibida-teja.vercel.app` solo en **Production**. Conservá deshabilitados el registro público y el inicio anónimo. La página pública es `/` y el acceso del administrador está en `/login`. [Configuración de destinos en Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls).
+Conservá deshabilitados el registro público y el inicio anónimo en Supabase Auth. La página pública es `/` y el administrador ingresa con correo y contraseña en `/login`.
 
 ## Validación
 

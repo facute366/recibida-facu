@@ -18,9 +18,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <Link href="/" className="hero-link">← Volver al evento</Link>
       <section className="panel" aria-labelledby="login-title">
         <h1 id="login-title" className="admin-heading">Administración</h1>
-        <p className="intro">Ingresá con el correo autorizado para administrar la recibida.</p>
+        <p className="intro">Ingresá con tu correo y contraseña para administrar la recibida.</p>
         {error === "access" && <p className="form-message error" role="alert">Esta cuenta no tiene acceso al panel.</p>}
-        {error === "expired" && <p className="form-message error" role="alert">El enlace no es válido o venció. Pedí uno nuevo.</p>}
+        {error === "expired" && <p className="form-message error" role="alert">Ingresá con tu correo y contraseña.</p>}
         <LoginForm />
       </section>
     </main>

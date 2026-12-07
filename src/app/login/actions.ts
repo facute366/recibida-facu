@@ -1,40 +1,37 @@
 "use server";
 
-import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-const localOrigin = "http://localhost:3000";
-const productionOrigin = "https://recibida-teja.vercel.app";
-
-function authOrigin(requestOrigin: string) {
-  const configured = process.env.AUTH_SITE_URL;
-  if (configured) return new URL(configured).origin;
-  if (process.env.VERCEL_ENV === "production" || requestOrigin === productionOrigin) return productionOrigin;
-  if (process.env.VERCEL_ENV === "preview") return requestOrigin;
-  return localOrigin;
-}
-
-export async function requestAdminLink(_previous: string, form: FormData) {
+export async function signInAdmin(_previous: string, form: FormData) {
   const email = form.get("email");
+  const password = form.get("password");
   if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || email.length > 254) {
     return "Ingresá un correo válido.";
   }
 
-  const requestHeaders = await headers();
-  const origin = requestHeaders.get("origin");
-  if (!origin) return "No se pudo iniciar sesión desde este navegador.";
-  const site = authOrigin(origin);
-  // The PKCE verifier is stored in a cookie for the browser's current origin.
-  if (origin !== site) return `Abrí ${site}/login para pedir el enlace de acceso.`;
+  if (typeof password !== "string" || !password || password.length > 1024) {
+    return "Ingresá una contraseña válida.";
+  }
+
   const client = await createSupabaseServerClient();
-  const { error } = await client.auth.signInWithOtp({
+  const { error } = await client.auth.signInWithPassword({
     email: email.trim(),
-    options: { shouldCreateUser: false, emailRedirectTo: new URL("/auth/callback", site).href },
+    password,
   });
 
-  if (error?.code === "over_email_send_rate_limit") return "Esperá un minuto antes de volver a pedir el enlace.";
-  if (error && error.code !== "otp_disabled" && error.code !== "user_not_found") {
-    return "No se pudo enviar el enlace. Probá de nuevo.";
+  if (error?.status === 429 || error?.code === "over_request_rate_limit") {
+    return "Hubo demasiados intentos. Esperá unos minutos y volvé a probar.";
   }
-  return "Si el correo está autorizado, vas a recibir un enlace. Abrilo desde este mismo navegador.";
+  if (error) {
+    if (!error.status || error.status >= 500) return "No se pudo iniciar sesión. Probá de nuevo.";
+    return "El correo o la contraseña son incorrectos.";
+  }
+
+  const { data, error: authorizationError } = await client.rpc("is_event_admin");
+  if (data !== true || authorizationError) {
+    await client.auth.signOut({ scope: "local" });
+    return authorizationError ? "No se pudo verificar el acceso. Probá de nuevo." : "Esta cuenta no tiene acceso al panel.";
+  }
+  redirect("/admin");
 }
