@@ -207,13 +207,14 @@ function Guests({ guests, error }: { guests?: Guest[]; error: boolean }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("Todos");
   const search = searchName(query);
-  const visible = guests?.filter((guest) => {
-    if (!searchName(guest.full_name).includes(search)) return false;
-    if (filter === "Alcohol") return guest.drinks_alcohol;
-    if (filter === "Pagaron") return guest.payment_status === "paid";
-    if (filter === "Pendientes") return isPending(guest);
-    return true;
-  });
+  const groups = guests && {
+    Todos: guests,
+    Alcohol: guests.filter((guest) => guest.drinks_alcohol),
+    Pagaron: guests.filter((guest) => guest.payment_status === "paid"),
+    Pendientes: guests.filter(isPending),
+  };
+  const visible = groups?.[filter].filter((guest) => searchName(guest.full_name).includes(search));
+  const showPayment = filter === "Alcohol";
 
   return (
     <section className={`panel guests ${styles.panel} ${styles.reveal}`} id="invitados" aria-labelledby="guests-title">
@@ -221,21 +222,20 @@ function Guests({ guests, error }: { guests?: Guest[]; error: boolean }) {
       <div className="guest-tools">
         <label className="search"><Icon name="search" /><span className="sr-only">Buscar por nombre</span><input type="search" placeholder="Buscar por nombre" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
         <div className="filters" role="group" aria-label="Filtrar invitados">
-          {filters.map((option) => <button type="button" key={option} onClick={() => setFilter(option)} aria-pressed={option === filter}>{option}</button>)}
+          {filters.map((option) => <button type="button" key={option} onClick={() => setFilter(option)} aria-pressed={option === filter}>
+            {option}{groups ? ` (${groups[option].length})` : ""}
+          </button>)}
         </div>
       </div>
       {visible?.length ? (
         <table className="guest-list" aria-labelledby="guests-title">
           <thead>
-            <tr><th scope="col">Nombre</th><th scope="col">¿Escabia?</th><th scope="col">¿Abonó?</th></tr>
+            <tr><th scope="col">Nombre</th>{showPayment && <th scope="col">¿Abonó?</th>}</tr>
           </thead>
           <tbody>
             {visible.map((guest) => <tr key={guest.id}>
               <td><strong>{guest.full_name}</strong></td>
-              <td>{guest.drinks_alcohol ? "Sí" : "No"}</td>
-              <td><span className={`payment-status ${guest.payment_status}`}>
-                {guest.payment_status === "not_participating" ? "—" : paymentLabels[guest.payment_status]}
-              </span></td>
+              {showPayment && <td><span className={`payment-status ${guest.payment_status}`}>{paymentLabels[guest.payment_status]}</span></td>}
             </tr>)}
           </tbody>
         </table>
