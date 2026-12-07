@@ -30,13 +30,15 @@ export type Fundraising = {
 export type PublicEvent = { settings: EventSettings; fundraising: Fundraising; guests: Guest[] };
 type Supabase = ReturnType<typeof createSupabaseBrowserClient>;
 
-async function loadGuests(client: Supabase, signal: AbortSignal) {
+export async function loadGuests(client: Supabase, signal?: AbortSignal) {
   const guests: Guest[] = [];
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
-    const result = await client.rpc("event_guests")
-      .select("id,full_name,drinks_alcohol,payment_status")
-      .order("id").range(offset, offset + pageSize - 1).abortSignal(signal);
+    const query = client.rpc("event_guests")
+      .select("id,full_name,drinks_alcohol,payment_status,confirmed_at")
+      .order("confirmed_at", { ascending: false })
+      .order("id").range(offset, offset + pageSize - 1);
+    const result = await (signal ? query.abortSignal(signal) : query);
     if (result.error) throw result.error;
     if (!Array.isArray(result.data)) throw new Error("Respuesta inesperada de invitados");
     guests.push(...result.data);

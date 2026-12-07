@@ -200,7 +200,7 @@ function Guests({ guests, error }: { guests?: Guest[]; error: boolean }) {
     if (filter === "Pagaron") return guest.payment_status === "paid";
     if (filter === "Pendientes") return isPending(guest);
     return true;
-  }).sort((left, right) => left.full_name.localeCompare(right.full_name, "es-AR"));
+  });
 
   return (
     <section className={`panel guests ${styles.panel} ${styles.reveal}`} id="invitados" aria-labelledby="guests-title">

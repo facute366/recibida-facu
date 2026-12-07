@@ -187,8 +187,7 @@ export function AdminDashboard({ event }: { event: AdminEvent }) {
   const search = searchName(query);
   const rows = guests.filter((guest) => searchName(guest.full_name).includes(search)
     && (participation === "all" || guest.drinks_alcohol === (participation === "yes"))
-    && (payment === "all" || (payment === "pending" ? isPending(guest) : guest.payment_status === payment)))
-    .sort((left, right) => left.full_name.localeCompare(right.full_name, "es-AR"));
+    && (payment === "all" || (payment === "pending" ? isPending(guest) : guest.payment_status === payment)));
 
   const stats = [
     ["Invitados confirmados", guests.length],
