@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { eventDescription, eventTitle } from "@/lib/event-identity";
+import { eventDescription, eventShareTitle } from "@/lib/event-identity";
 import "./globals.css";
 
-const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl = "https://recibida-teja.vercel.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(deploymentHost ? `https://${deploymentHost}` : "http://localhost:3000"),
-  title: eventTitle,
+  metadataBase: new URL(siteUrl),
+  title: eventShareTitle,
   description: eventDescription,
-  openGraph: { title: eventTitle, description: eventDescription, type: "website", locale: "es_AR" },
-  twitter: { card: "summary_large_image", title: eventTitle, description: eventDescription },
+  openGraph: {
+    title: eventShareTitle,
+    description: eventDescription,
+    url: siteUrl,
+    type: "website",
+    locale: "es_AR",
+  },
+  twitter: { card: "summary_large_image", title: eventShareTitle, description: eventDescription },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
