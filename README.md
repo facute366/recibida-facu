@@ -37,7 +37,7 @@ El álbum usa un tope conservador de 800 MB contando los archivos del proyecto y
 
 Vinculá el repositorio privado con Vercel Hobby y usá `main` como rama de producción. Configurá en Vercel las cuatro variables de [.env.example](.env.example). Las dos variables `NEXT_PUBLIC_` se usan en el navegador. `SUPABASE_SECRET_KEY` y `RSVP_RATE_LIMIT_SECRET` son exclusivas del servidor. La aplicación no requiere URLs de conexión a PostgreSQL en Vercel.
 
-En Supabase Auth → URL Configuration, usá el dominio público como Site URL y permití su ruta `/auth/callback` junto con `http://localhost:3000/auth/callback`. Conservá deshabilitados el registro público y el inicio anónimo. La página pública es `/` y el acceso del administrador está en `/login`.
+En Supabase Auth → URL Configuration, configurá **Site URL** en `https://recibida-teja.vercel.app` y agregá `https://recibida-teja.vercel.app/auth/callback` y `http://localhost:3000/auth/callback` a **Redirect URLs**. Si necesitás fijar el origen explícitamente en Vercel, configurá `AUTH_SITE_URL=https://recibida-teja.vercel.app` solo en **Production**. Conservá deshabilitados el registro público y el inicio anónimo. La página pública es `/` y el acceso del administrador está en `/login`. [Configuración de destinos en Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls).
 
 ## Validación
 

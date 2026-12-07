@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-function redirectTo(request: NextRequest, path: string) {
-  return NextResponse.redirect(new URL(path, request.url), {
-    headers: { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer" },
+function redirectTo(path: "/admin" | "/login?error=access" | "/login?error=expired") {
+  return new NextResponse(null, {
+    status: 307,
+    headers: { Location: path, "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer" },
   });
 }
 
@@ -18,10 +19,10 @@ export async function GET(request: NextRequest) {
       : await client.auth.verifyOtp({ token_hash: tokenHash!, type: "email" });
     if (!result.error) {
       const { data } = await client.rpc("is_event_admin");
-      if (data === true) return redirectTo(request, "/admin");
+      if (data === true) return redirectTo("/admin");
       await client.auth.signOut({ scope: "local" });
-      return redirectTo(request, "/login?error=access");
+      return redirectTo("/login?error=access");
     }
   }
-  return redirectTo(request, "/login?error=expired");
+  return redirectTo("/login?error=expired");
 }

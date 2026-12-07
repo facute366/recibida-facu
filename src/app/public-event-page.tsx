@@ -128,6 +128,7 @@ function AttendanceForm({ onConfirmed }: { onConfirmed: () => void }) {
         <fieldset disabled={state === "sending"}>
           <legend>¿Te sumás a la compra de alcohol?</legend>
           <p className="intro">Entre todos juntamos la plata y yo me encargo de comprar unos vodkas y unos jager.</p>
+          <p className="intro">Si no vas a escabiar o queres comprar por tu cuenta, vota que no.</p>
           <label className="choice">
             <input ref={choiceInput} type="radio" name="alcohol" checked={alcohol === true} onChange={() => setAlcohol(true)} required />
             Sí, me sumo

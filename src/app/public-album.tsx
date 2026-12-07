@@ -102,7 +102,7 @@ export function PublicAlbum() {
 
   return (
     <section id="album" className={`panel ${styles.album}`} aria-labelledby="album-title">
-      <h2 id="album-title" className="panel-title">EL ÁLBUM DE LA JODA</h2>
+      <h2 id="album-title" className="panel-title">las fotos wachooo</h2>
       <p className={styles.lead}>Sacá fotos y subilas acá, así después no tengo que andar pidiéndoselas a todos.</p>
       {data?.enabled && <>
         <div className={styles.actions}>
