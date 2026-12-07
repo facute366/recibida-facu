@@ -38,6 +38,10 @@ function EventHeader({ settings }: { settings?: PublicEvent["settings"] }) {
   const date = settings ? new Date(`${settings.event_date}T12:00:00Z`) : null;
   const title = settings?.name.match(/^Recibida\s+(.+?)\s+(\d{4})$/i);
   const eventName = title ? `${title[1]} · RECIBIDA ${title[2]}` : settings?.name;
+  const venue = configuredText(settings?.venue);
+  const [venueName, ...addressParts] = venue?.split(" — ") ?? [];
+  const address = addressParts.join(" — ");
+  const mapsQuery = venue ? new URLSearchParams({ api: "1", query: [venueName, address].filter(Boolean).join(" ") }) : null;
   return (
     <>
       <header className={`site-header ${styles.header}`}>
@@ -59,7 +63,16 @@ function EventHeader({ settings }: { settings?: PublicEvent["settings"] }) {
           </div>
           <div className={`ticket-details ${styles.ticketDetails}`}>
             <dl><div><dt>Tesis</dt><dd>{time(settings?.thesis_time)}</dd></div><div><dt>Festejo</dt><dd>{time(settings?.party_time)}</dd></div></dl>
-            <p><Icon name="pin" />{settings ? configuredText(settings.venue) ?? "Ubicación a confirmar" : "—"}</p>
+            <div className={styles.ticketVenue}>
+              <Icon name="pin" />
+              <div>
+                {mapsQuery ? <>
+                  <strong>{venueName}</strong>
+                  {address && <span>{address}</span>}
+                  <a href={`https://www.google.com/maps/search/?${mapsQuery}`} target="_blank" rel="noopener noreferrer">Cómo llegar <Icon name="arrow" /></a>
+                </> : <span>{settings ? "Ubicación a confirmar" : "—"}</span>}
+              </div>
+            </div>
           </div>
         </aside>
         <EventCountdown />

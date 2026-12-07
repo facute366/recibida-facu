@@ -133,7 +133,7 @@ function Settings({ settings }: { settings: AdminSettings }) {
             <label>Fecha<input name="eventDate" type="date" defaultValue={settings.event_date} required /></label>
             <label>Horario de tesis<input name="thesisTime" type="time" defaultValue={settings.thesis_time.slice(0, 5)} required /></label>
             <label>Horario del festejo<input name="partyTime" type="time" defaultValue={settings.party_time.slice(0, 5)} required /></label>
-            <label>Ubicación del quincho<input name="venue" defaultValue={settings.venue ?? ""} maxLength={200} /></label>
+            <label>Ubicación del quincho<input name="venue" defaultValue={settings.venue ?? ""} placeholder="Nombre — Dirección" maxLength={200} /></label>
             <label>Alias de transferencia<input name="alias" defaultValue={settings.transfer_alias ?? ""} maxLength={100} /></label>
             <label>Titular de la cuenta<input name="holder" defaultValue={settings.account_holder ?? ""} maxLength={100} /></label>
             <label>Aporte por persona en pesos<input name="contribution" type="number" min={0} step={1} max={2147483647} defaultValue={settings.contribution ?? ""} /></label>
