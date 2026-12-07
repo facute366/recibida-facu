@@ -212,13 +212,20 @@ function Guests({ guests, error }: { guests?: Guest[]; error: boolean }) {
         </div>
       </div>
       {visible?.length ? (
-        <ul className="guest-list">
-          {visible.map((guest) => <li key={guest.id}>
-            <strong>{guest.full_name}</strong>
-            <span className="alcohol-label">{guest.drinks_alcohol ? "Alcohol" : "Solo festejo"}</span>
-            <span className={`payment-status ${guest.payment_status}`}>{paymentLabels[guest.payment_status]}</span>
-          </li>)}
-        </ul>
+        <table className="guest-list" aria-labelledby="guests-title">
+          <thead>
+            <tr><th scope="col">Nombre</th><th scope="col">¿Escabia?</th><th scope="col">¿Abonó?</th></tr>
+          </thead>
+          <tbody>
+            {visible.map((guest) => <tr key={guest.id}>
+              <td><strong>{guest.full_name}</strong></td>
+              <td>{guest.drinks_alcohol ? "Sí" : "No"}</td>
+              <td><span className={`payment-status ${guest.payment_status}`}>
+                {guest.payment_status === "not_participating" ? "—" : paymentLabels[guest.payment_status]}
+              </span></td>
+            </tr>)}
+          </tbody>
+        </table>
       ) : <p className="empty" role="status">
         {!guests ? (error ? "No pudimos cargar la lista." : "Cargando invitados…") : guests.length ? "No hay invitados que coincidan con tu búsqueda." : "Todavía no hay invitados confirmados."}
       </p>}

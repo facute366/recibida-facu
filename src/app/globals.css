@@ -206,11 +206,16 @@ fieldset { border: 0; min-width: 0; padding: 0; margin: 15px 0; display: grid; g
 .filters button { min-height: 36px; padding: 4px 8px; border-radius: 6px; color: var(--muted); border: 1px solid var(--line); font-size: .76rem; font-weight: 720; }
 .filters button:hover { border-color: var(--lime); color: var(--lime); }
 .filters button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #161a0d; }
-.guest-list { margin-top: 9px; }
-.guest-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1px 7px; padding-block: 9px; border-bottom: 1px solid var(--line); }
-.guest-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.guest-list strong { min-width: 0; overflow-wrap: anywhere; font-size: .89rem; }
-.alcohol-label { grid-column: 1; color: var(--muted); font-size: .74rem; }
+.guest-list { width: 100%; margin-top: 9px; table-layout: fixed; text-align: left; }
+.guest-list th, .guest-list td { padding: 8px 2px; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.guest-list th { color: var(--lime); font-size: .74rem; }
+.guest-list th:nth-child(2) { width: clamp(60px, 20%, 170px); }
+.guest-list th:nth-child(3) { width: clamp(82px, 25%, 180px); }
+.guest-list :is(th, td):not(:first-child) { text-align: center; }
+.guest-list td:nth-child(2) { color: var(--muted); font-size: .8rem; }
+.guest-list tbody tr:last-child td { border-bottom: 0; }
+.guest-list strong { overflow-wrap: anywhere; font-size: .89rem; }
+.guest-list .payment-status { display: inline-block; }
 .payment-status { grid-column: 2; grid-row: 1 / span 2; justify-self: end; font-size: .71rem; font-weight: 720; padding: 4px 6px; border-radius: 4px; color: #deded1; background: #323232; }
 .payment-status.paid { background: #35431e; color: #dbfb96; }
 .payment-status.unpaid, .payment-status.partial, .payment-status.contribution_pending { background: #463921; color: #ffe2a9; }
@@ -230,8 +235,7 @@ fieldset { border: 0; min-width: 0; padding: 0; margin: 15px 0; display: grid; g
   .stats > div:nth-child(n+2) { border-left: 1px solid var(--line); }
   .main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search { max-width: 320px; }
-  .guest-list li { grid-template-columns: minmax(0, 1fr) minmax(95px, .4fr) minmax(95px, .35fr); }
-  .alcohol-label, .payment-status { grid-area: auto; }
+  .payment-status { grid-area: auto; }
 }
 
 @media (max-width: 380px) {
